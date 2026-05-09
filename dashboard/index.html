@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Stock Market Data Analysis Dashboard - Track performance, compare sectors, identify gainers and losers">
+    <title>Stock Market Analytics Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <path d="M4 20L10 14L14 18L24 8" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M18 8H24V14" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs><linearGradient id="logoGrad" x1="4" y1="8" x2="24" y2="20"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+                </svg>
+            </div>
+            <span class="logo-text">StockPulse</span>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-btn active" data-page="overview" id="nav-overview">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <span>Overview</span>
+            </button>
+            <button class="nav-btn" data-page="sectors" id="nav-sectors">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.36 3.64"/></svg>
+                <span>Sectors</span>
+            </button>
+            <button class="nav-btn" data-page="trends" id="nav-trends">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+                <span>Trends</span>
+            </button>
+            <button class="nav-btn" data-page="stocks" id="nav-stocks">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                <span>Stocks</span>
+            </button>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="data-badge">
+                <span class="pulse-dot"></span>
+                <span>Live Data</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <div>
+                    <h1 class="header-title" id="pageTitle">Market Overview</h1>
+                    <p class="header-subtitle">Jan 2024 — May 2024 · 10 Stocks · 5 Sectors</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="filter-group">
+                    <select id="sectorFilter" class="filter-select">
+                        <option value="all">All Sectors</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Banking">Banking</option>
+                        <option value="Pharma">Pharma</option>
+                        <option value="Energy">Energy</option>
+                        <option value="FMCG">FMCG</option>
+                    </select>
+                    <select id="monthFilter" class="filter-select">
+                        <option value="all">All Months</option>
+                        <option value="2024-01">January 2024</option>
+                        <option value="2024-02">February 2024</option>
+                        <option value="2024-03">March 2024</option>
+                        <option value="2024-04">April 2024</option>
+                        <option value="2024-05">May 2024</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page: Overview -->
+        <section class="page active" id="page-overview">
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card" id="kpi-totalStocks">
+                    <div class="kpi-icon kpi-icon-blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8v8M12 11v5M8 14v2M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
+                    </div>
+                    <div class="kpi-info">
+                        <span class="kpi-label">Total Stocks</span>
+                        <span class="kpi-value" id="kpiTotalStocks">—</span>
+                    </div>
+                </div>
+                <div class="kpi-card" id="kpi-avgReturn">
+                    <div class="kpi-icon kpi-icon-green">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                    </div>
+                    <div class="kpi-info">
+                        <span class="kpi-label">Avg Market Return</span>
+                        <span class="kpi-value" id="kpiAvgReturn">—</span>
+                    </div>
+                </div>
+                <div class="kpi-card" id="kpi-topGainer">
+                    <div class="kpi-icon kpi-icon-emerald">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                    </div>
+                    <div class="kpi-info">
+                        <span class="kpi-label">Top Gainer</span>
+                        <span class="kpi-value" id="kpiTopGainer">—</span>
+                        <span class="kpi-sub" id="kpiTopGainerPct">—</span>
+                    </div>
+                </div>
+                <div class="kpi-card" id="kpi-topLoser">
+                    <div class="kpi-icon kpi-icon-red">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                    </div>
+                    <div class="kpi-info">
+                        <span class="kpi-label">Top Loser</span>
+                        <span class="kpi-value" id="kpiTopLoser">—</span>
+                        <span class="kpi-sub" id="kpiTopLoserPct">—</span>
+                    </div>
+                </div>
+                <div class="kpi-card" id="kpi-totalVolume">
+                    <div class="kpi-icon kpi-icon-purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="4" height="14" rx="1"/><rect x="10" y="3" width="4" height="18" rx="1"/><rect x="18" y="10" width="4" height="11" rx="1"/></svg>
+                    </div>
+                    <div class="kpi-info">
+                        <span class="kpi-label">Total Volume</span>
+                        <span class="kpi-value" id="kpiTotalVolume">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="charts-grid">
+                <div class="chart-card chart-large">
+                    <div class="chart-header">
+                        <h3>Top Gainers vs Losers</h3>
+                        <span class="chart-badge">Daily Return %</span>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="chartGainersLosers"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Volume Distribution</h3>
+                        <span class="chart-badge">by Stock</span>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="chartVolumeDist"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Stock Performance Leaderboard</h3>
+                    <span class="chart-badge">All Records</span>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table" id="leaderboardTable">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Stock</th>
+                                <th>Sector</th>
+                                <th>Date</th>
+                                <th>Open</th>
+                                <th>Close</th>
+                                <th>Return %</th>
+                                <th>Volume</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page: Sectors -->
+        <section class="page" id="page-sectors">
+            <div class="charts-grid">
+                <div class="chart-card chart-large">
+                    <div class="chart-header">
+                        <h3>Sector Average Returns</h3>
+                        <span class="chart-badge">Comparison</span>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="chartSectorReturns"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Sector Volume Share</h3>
+                        <span class="chart-badge">Doughnut</span>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="chartSectorVolume"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Sector Performance by Month</h3>
+                    <span class="chart-badge">Monthly Breakdown</span>
+                </div>
+                <div class="chart-body chart-body-tall">
+                    <canvas id="chartSectorMonthly"></canvas>
+                </div>
+            </div>
+            <!-- Sector Cards -->
+            <div class="sector-cards-grid" id="sectorCardsGrid"></div>
+        </section>
+
+        <!-- Page: Trends -->
+        <section class="page" id="page-trends">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Monthly Price Movement</h3>
+                    <div class="chart-actions">
+                        <select id="trendStockSelect" class="filter-select filter-select-sm"></select>
+                    </div>
+                </div>
+                <div class="chart-body chart-body-tall">
+                    <canvas id="chartPriceTrend"></canvas>
+                </div>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Volume Trend</h3>
+                        <span class="chart-badge">Monthly</span>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="chartVolumeTrend"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Volatility Analysis</h3>
+                        <span class="chart-badge">Price Range %</span>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="chartVolatility"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page: Stocks -->
+        <section class="page" id="page-stocks">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>All Stocks Data</h3>
+                    <div class="chart-actions">
+                        <input type="text" id="stockSearchInput" class="search-input" placeholder="Search stocks...">
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table" id="stocksTable">
+                        <thead>
+                            <tr>
+                                <th>Symbol</th>
+                                <th>Company</th>
+                                <th>Sector</th>
+                                <th>Date</th>
+                                <th>Open</th>
+                                <th>Close</th>
+                                <th>High</th>
+                                <th>Low</th>
+                                <th>Volume</th>
+                                <th>Return %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stocksTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="./app.js"></script>
+</body>
+</html>
